@@ -1,0 +1,33 @@
+КАК ЗАПУСТИТЬ
+npm install express
+
+?? два терминала
+1:
+node server.js
+2:
+node attacker.js
+?? TASK 1 (наивная авторизация)
+"   res.setHeader("Set-Cookie", "SessionID=" + username + "-123; Path=/"); " 
+открыть:
+http://localhost:3000
+логин:
+john / 123
+
+?? ты залогинен
+?? cookie установился
+
+?? TASK 2 (кража cookie)
+включи атаку:
+http://localhost:5000/mode/breach
+обнови страницу 3000
+
+?? смотри терминал attacker.js:
+
+STOLEN COOKIE: SessionID=john-123
+
+?? cookie украли
+Как защитить меняем строку
+
+ res.setHeader("Set-Cookie", "SessionID=" + username + "-123; Path=/; HttpOnly");
+Результат
+STOLEN COOKIE: 

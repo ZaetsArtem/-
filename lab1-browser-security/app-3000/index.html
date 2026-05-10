@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="http://localhost:6000/theme.css">
+</head>
+<body>
+
+<div class="logo-container">
+  <img src="http://localhost:6000/logo.png">
+</div>
+
+<div id="username">John Smith</div>
+
+<h2>Emails</h2>
+<div id="list"></div>
+
+<div id="content"></div>
+
+<script>
+document.cookie = "SessionID=123456";
+
+fetch("/emails")
+  .then(res => res.json())
+  .then(data => {
+    const list = document.getElementById("list");
+
+    data.forEach(email => {
+      const div = document.createElement("div");
+      div.innerText = email.subject;
+
+      div.onclick = () => {
+        document.getElementById("content").innerText = email.body;
+      };
+
+      list.appendChild(div);
+    });
+  });
+</script>
+
+<script src="http://localhost:6000/react-mock.js"></script>
+<script src="http://localhost:4000/support.js"></script>
+<script src="http://localhost:5000/weather.js"></script>
+
+</body>
+</html>
